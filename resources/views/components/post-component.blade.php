@@ -1,0 +1,15 @@
+<div class="card bg-dark p-3 mt-3">
+    <div class="d-flex justify-content-between">
+        <div class="text-info">
+            Autor: <strong>{{ $post->user->name }}</strong>
+        </div>
+        <div class="text-end text-ligth">
+            {{ $post->created_at}}
+        </div>
+
+    </div>
+    <div class="mt-3">
+        <h4 class="text-ligth">{{ $post->title }}</h4>
+        <p class="text-ligth">{{ $post->content }}</p>
+    </div>
+</div>

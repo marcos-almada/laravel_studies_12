@@ -10,4 +10,9 @@ class User extends Authenticable
 {
     //
     use HasFactory;
+
+    public function posts()
+    {
+        return $this->hasMany(Post::class);
+    }
 }
