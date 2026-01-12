@@ -22,3 +22,9 @@ O foco aqui foi a migração da lógica de autorização solta (Gates) para uma 
 - **Laravel Policies** (Camada de autorização orientada a Models)
 - **Blade Directives** (`@can`, `@cannot`)
 - **SQLite/MySQL**
+
+
+# Comandos Usados(terminal)
+
+- **Criar uma Policy:** `php artisan make:policy PostPolicy`.
+- **Criar uma Policy, ligada a um Model:** `php artisan make:policy PostPolicy --model=Post`.
