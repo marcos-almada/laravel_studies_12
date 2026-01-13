@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Post;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\View\View;
 
 class MainController extends Controller
@@ -46,10 +47,20 @@ class MainController extends Controller
     public function create()
     {
         // verificar se o usuario autenticado pode criar posts
-        if (Auth::user()->can('create', Post::class)) {
-            echo "Create Post";
+        // if (Auth::user()->can('create', Post::class)) {
+        //     echo "Create Post";
+        // } else {
+        //     abort(403, 'Unauthorized action.');
+        // }
+
+        $response = Gate::inspect('create', Post::class);
+
+        if ($response->allowed()) {
+            echo "Usuario autorizado para criar posts.";
         } else {
-            abort(403, 'Unauthorized action.');
+            abort($response->status(), $response->message() ?: 'Unauthorized action.');
         }
+
+
     }
 }

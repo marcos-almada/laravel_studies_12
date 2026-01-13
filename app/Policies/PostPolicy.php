@@ -28,7 +28,7 @@ class PostPolicy
     /**
      * Determine whether the user can create models.
      */
-    public function create(User $user): bool
+    public function create(User $user)
     {
         // if ($user->role !== 'visitor') {
         //     return true;
@@ -38,7 +38,10 @@ class PostPolicy
         // validar as permissoes do usuario
         // ** pegar do banco de dados
         // return $user->permissions()->where('permission', 'create_post')->exists();
-        return $user->permissions->contains('permission', 'create_post');
+
+        // ***** Versao Final *****
+        // return $user->permissions->contains('permission', 'create_post');
+        // *************************
 
         // pegar da sessao
         // foreach (Auth::user()->permissions as $permission) {
@@ -48,6 +51,13 @@ class PostPolicy
         // }
         // return false;
 
+        // -----------------------------
+        // devolver uma resposta personalizada
+        if ($user->permissions->contains('permission', 'create_post')) {
+            return Response::allow();
+        } else {
+            return Response::denyWithStatus(403, 'Voce nao tem permissao para este acao.');
+        }
     }
 
     /**
