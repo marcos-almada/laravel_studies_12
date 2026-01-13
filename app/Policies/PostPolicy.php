@@ -5,6 +5,7 @@ namespace App\Policies;
 use App\Models\Post;
 use App\Models\User;
 use Illuminate\Auth\Access\Response;
+use Illuminate\Support\Facades\Auth;
 
 class PostPolicy
 {
@@ -29,10 +30,24 @@ class PostPolicy
      */
     public function create(User $user): bool
     {
-        if ($user->role !== 'visitor') {
-            return true;
-        }
-        return false;
+        // if ($user->role !== 'visitor') {
+        //     return true;
+        // }
+        // return false;
+
+        // validar as permissoes do usuario
+        // ** pegar do banco de dados
+        // return $user->permissions()->where('permission', 'create_post')->exists();
+        return $user->permissions->contains('permission', 'create_post');
+
+        // pegar da sessao
+        // foreach (Auth::user()->permissions as $permission) {
+        //     if ($permission['permission'] === 'create_post') {
+        //         return true;
+        //     }
+        // }
+        // return false;
+
     }
 
     /**
@@ -40,7 +55,8 @@ class PostPolicy
      */
     public function update(User $user, Post $post): bool
     {
-        return $user->id === $post->user_id;
+        // return $user->id === $post->user_id;
+        return $user->permissions->contains('permission', 'update_post');
     }
 
     /**
@@ -48,7 +64,8 @@ class PostPolicy
      */
     public function delete(User $user, Post $post): bool
     {
-        return $user->role === 'admin';
+        // return $user->role === 'admin';
+        return $user->permissions->contains('permission', 'delete_post');
     }
 
     /**
