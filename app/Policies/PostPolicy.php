@@ -9,6 +9,19 @@ use Illuminate\Support\Facades\Auth;
 
 class PostPolicy
 {
+    // Método antes de qualquer verificação de permissão
+    // se o usuário for 'super', ele tem todas as permissões - e nao precisa verificar mais nada
+    //
+    public function before(User $user)
+    {
+        if ($user->name === 'super') {
+            return true;
+        }
+
+        return null;
+    }
+
+
     /**
      * Determine whether the user can view any models.
      */
