@@ -42,4 +42,14 @@ class MainController extends Controller
             abort(403, 'Unauthorized action.');
         }
     }
+
+    public function create()
+    {
+        // verificar se o usuario autenticado pode criar posts
+        if (Auth::user()->can('create', Post::class)) {
+            echo "Create Post";
+        } else {
+            abort(403, 'Unauthorized action.');
+        }
+    }
 }
