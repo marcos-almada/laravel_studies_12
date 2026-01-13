@@ -18,5 +18,9 @@
             <a href="#" class="btn btn-primary">Editar</a>
         @endcan
 
+        @can('delete', $post)
+            <a href="#" class="btn btn-danger">Deletar</a>
+        @endcan
     </div>
+
 </div>
